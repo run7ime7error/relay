@@ -4,14 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <meta name="referrer" content="no-referrer">
-<title>Heroes III: your move</title>
-<meta property="og:title" content="Heroes III: your move">
+<title>Heroes III: join the game</title>
+<meta property="og:title" content="Heroes III: join the game">
 <meta property="og:description" content="Click to open the game.">
 <style>
 body { background: #1b130b; color: #f0e2b6; font: 18px/1.5 Georgia, serif; text-align: center; margin: 12vh 16px; }
 a { display: inline-block; margin: 20px; padding: 12px 28px; border-radius: 4px; background: #d9b65c; color: #1b130b; text-decoration: none; }
 a:focus-visible { outline: 3px solid #fff; }
-b { font-size: 40px; letter-spacing: 6px; }
 </style>
 </head>
 <body>
@@ -19,21 +18,17 @@ b { font-size: 40px; letter-spacing: 6px; }
 <p id="text">Copy all of it, including the part after #.</p>
 <script>
 // Everything stays after '#', so this page's server never sees it
-const join = /^#j=(\d{6})(@[\w.:-]{1,200})?$/.exec(location.hash), game = /^#g=([0-9a-f]{16})$/.exec(location.hash);
-if (join || game) {
-  const url = join ? 'h3://join/' + join[1] + (join[2] || '') : 'h3://game/' + game[1];
+const game = /^#g=([A-Za-z0-9]{1,64}\.[A-Za-z0-9_-]{43}(?:@[\w.:-]{1,200})?)\/?$/.exec(location.hash);
+if (game) {
+  const url = 'h3://game/' + game[1];
   const title = document.getElementById('title'), text = document.getElementById('text');
   const open = document.createElement('a');
   open.href = url;
   open.textContent = 'Open the game';
-  title.textContent = join ? 'Join a game' : 'Your move';
+  title.textContent = 'Your game is ready';
   text.replaceChildren(open);
   const hint = document.createElement('p');
-  if (join) {
-    const code = document.createElement('b');
-    code.textContent = join[1].slice(0, 3) + ' ' + join[1].slice(3);
-    hint.append('Nothing happens? In the game press Multiplayer, Join and type', document.createElement('br'), code);
-  } else hint.textContent = 'Nothing happens? In the game press Multiplayer.';
+  hint.textContent = 'Nothing happens? Copy this page\u2019s address. In the game press Multiplayer, then Join from Copied Link.';
   text.after(hint);
   location.href = url;
 }
